@@ -1,5 +1,14 @@
-# Ignore Python bytecode cache folders
+# Python
 __pycache__/
+*.pyc
+*.pyo
+.env
 
-# Ignore temporary files and directories
+# Node
+frontend/node_modules/
+frontend/dist/
+node_modules/
+
+# Misc
 temp/
+.DS_Store
