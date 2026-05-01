@@ -13,7 +13,7 @@ function Field({ label, children }) {
 function NumberInput({ value, onChange, min, max, step = 1, prefix, suffix }) {
   return (
     <div className="flex items-center gap-1.5">
-      {prefix && <span className="text-slate-500 text-sm">{prefix}</span>}
+      {prefix && <span className="text-rh-gray text-sm">{prefix}</span>}
       <input
         type="number"
         className="input-base"
@@ -23,7 +23,7 @@ function NumberInput({ value, onChange, min, max, step = 1, prefix, suffix }) {
         step={step}
         onChange={e => onChange(Number(e.target.value))}
       />
-      {suffix && <span className="text-slate-500 text-sm">{suffix}</span>}
+      {suffix && <span className="text-rh-gray text-sm">{suffix}</span>}
     </div>
   )
 }
@@ -62,14 +62,14 @@ function RangeRow({ labelA, valueA, onChangeA, labelB, valueB, onChangeB, min, m
 function Section({ title, children, defaultOpen = true }) {
   const [open, setOpen] = useState(defaultOpen)
   return (
-    <div className="border-b border-slate-800 pb-4 mb-4">
+    <div className="border-b border-rh-border pb-4 mb-4">
       <button
         className="flex items-center justify-between w-full text-left mb-3"
         onClick={() => setOpen(o => !o)}
       >
-        <span className="section-title mb-0">{title}</span>
+        <span className="section-title">{title}</span>
         <svg
-          className={`w-3.5 h-3.5 text-slate-500 transition-transform ${open ? '' : '-rotate-90'}`}
+          className={`w-3.5 h-3.5 text-rh-gray-2 transition-transform ${open ? '' : '-rotate-90'}`}
           fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
         >
           <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
@@ -102,7 +102,7 @@ export default function FilterPanel({ config, setConfig, onScan, scanning, onRes
   }
 
   return (
-    <aside className="w-72 flex-none border-r border-slate-800 flex flex-col overflow-hidden">
+    <aside className="w-72 flex-none border-r border-rh-border flex flex-col overflow-hidden bg-rh-bg">
       <div className="flex-1 overflow-y-auto p-4">
 
         <Section title="Data Source">
@@ -123,19 +123,23 @@ export default function FilterPanel({ config, setConfig, onScan, scanning, onRes
             {checking ? 'Checking…' : 'Test Quote Freshness'}
           </button>
           {rtResult && (
-            <div className={`text-xs rounded p-2 mt-1 ${rtResult.error ? 'bg-red-900/30 text-red-400' : 'bg-slate-800 text-slate-300'}`}>
+            <div className={`text-xs rounded-xl p-2.5 mt-1 border ${
+              rtResult.error
+                ? 'bg-rh-red/10 text-rh-red border-rh-red/20'
+                : 'bg-rh-elevated text-white border-rh-border'
+            }`}>
               {rtResult.error ? (
                 rtResult.error
               ) : (
                 <div className="space-y-0.5">
-                  <div><span className="text-slate-500">Symbol:</span> {rtResult.symbol}</div>
-                  <div><span className="text-slate-500">Last:</span> ${rtResult.last}</div>
-                  <div><span className="text-slate-500">Verdict:</span>{' '}
+                  <div><span className="text-rh-gray">Symbol:</span> {rtResult.symbol}</div>
+                  <div><span className="text-rh-gray">Last:</span> ${rtResult.last}</div>
+                  <div><span className="text-rh-gray">Verdict:</span>{' '}
                     <span className={
-                      rtResult.verdict === 'REAL-TIME' ? 'text-emerald-400' :
+                      rtResult.verdict === 'REAL-TIME' ? 'text-rh-green' :
                       rtResult.verdict === 'DELAYED' ? 'text-yellow-400' :
                       rtResult.verdict === 'YFINANCE_FALLBACK' ? 'text-yellow-500' :
-                      'text-slate-400'
+                      'text-rh-gray'
                     }>{rtResult.verdict}</span>
                   </div>
                 </div>
@@ -197,7 +201,7 @@ export default function FilterPanel({ config, setConfig, onScan, scanning, onRes
           <Field label="Simulation Paths">
             <NumberInput value={config.mc_paths} onChange={set('mc_paths')} min={500} max={10000} step={500} />
           </Field>
-          <p className="text-xs text-slate-500">Higher = more accurate but slower. 1500 is a good balance.</p>
+          <p className="text-xs text-rh-gray">Higher = more accurate but slower. 1500 is a good balance.</p>
         </Section>
 
         <Section title="Universe" defaultOpen={false}>
@@ -210,24 +214,24 @@ export default function FilterPanel({ config, setConfig, onScan, scanning, onRes
               onChange={e => set('universe')(e.target.value)}
             />
           </Field>
-          <p className="text-xs text-slate-500">Comma-separated. Blank uses the built-in liquid universe.</p>
+          <p className="text-xs text-rh-gray">Comma-separated. Blank uses the built-in liquid universe.</p>
         </Section>
 
       </div>
 
       {/* Sticky action bar */}
-      <div className="flex-none border-t border-slate-800 p-4 space-y-2">
+      <div className="flex-none border-t border-rh-border p-4 space-y-2">
         {!scanning ? (
           <button onClick={onScan} className="btn-primary w-full text-sm">
-            ▶ Start Scan
+            Start Scan
           </button>
         ) : (
-          <button onClick={onReset} className="btn-ghost w-full text-sm text-red-400 border-red-900/40 hover:bg-red-900/20">
-            ■ Stop Scan
+          <button onClick={onReset} className="w-full px-5 py-2.5 rounded-full text-sm font-medium border border-rh-red/30 text-rh-red hover:bg-rh-red/10 transition-all duration-150">
+            Stop Scan
           </button>
         )}
         {onReset && !scanning && (
-          <button onClick={onReset} className="btn-ghost w-full text-xs text-slate-500">
+          <button onClick={onReset} className="btn-ghost w-full text-xs">
             Reset
           </button>
         )}

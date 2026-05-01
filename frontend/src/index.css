@@ -3,49 +3,52 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-slate-950 text-slate-100;
-    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
-  }
-
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    @apply bg-slate-900;
-  }
-  ::-webkit-scrollbar-thumb {
-    @apply bg-slate-700 rounded;
-  }
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { background-color: #0A0A0A; color: #FFFFFF; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background-color: #333333; border-radius: 9999px; }
 }
 
 @layer components {
   .input-base {
-    @apply bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-sm text-slate-200
-           focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30
-           placeholder-slate-500 w-full;
+    @apply bg-rh-elevated border border-rh-border rounded-xl px-4 py-2.5 text-sm text-white
+           focus:outline-none focus:border-rh-green/60 focus:ring-0
+           placeholder-rh-gray-2 w-full transition-colors duration-150;
   }
-
   .label-base {
-    @apply text-xs text-slate-400 uppercase tracking-wider mb-1 block;
+    @apply text-xs text-rh-gray font-medium mb-1.5 block;
   }
-
   .btn-primary {
-    @apply bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-4 py-2 rounded
-           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply bg-rh-green hover:bg-rh-green/90 active:scale-95 text-black font-semibold
+           px-5 py-2.5 rounded-full text-sm transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100;
   }
-
+  .btn-secondary {
+    @apply bg-rh-elevated hover:bg-rh-line text-white font-medium
+           px-5 py-2.5 rounded-full text-sm transition-all duration-150
+           border border-rh-border hover:border-rh-gray-2;
+  }
   .btn-ghost {
-    @apply bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded
-           transition-colors duration-150 text-sm border border-slate-700;
+    @apply text-rh-gray hover:text-white text-sm font-medium
+           px-3 py-2 rounded-xl transition-colors duration-150 hover:bg-rh-elevated;
   }
-
   .card {
-    @apply bg-slate-900 border border-slate-800 rounded-lg;
+    @apply bg-rh-surface rounded-2xl border border-rh-border;
   }
-
   .section-title {
-    @apply text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3;
+    @apply text-xs font-semibold text-rh-gray uppercase tracking-widest;
   }
+  .badge-call {
+    @apply px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-400;
+  }
+  .badge-put {
+    @apply px-2 py-0.5 rounded-full text-xs font-semibold bg-orange-500/15 text-orange-400;
+  }
+  .tag-whale   { @apply px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 text-purple-400; }
+  .tag-big     { @apply px-2 py-0.5 rounded-full text-[10px] font-bold bg-yellow-500/15 text-yellow-400; }
+  .tag-unusual { @apply px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/15 text-red-400; }
+  .tag-sweep   { @apply px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/15 text-blue-400; }
+  .tag-elevated{ @apply px-2 py-0.5 rounded-full text-[10px] font-bold bg-rh-elevated text-rh-gray; }
+  .num { font-variant-numeric: tabular-nums; }
 }

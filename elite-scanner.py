@@ -312,17 +312,31 @@ class TradierClient:
             outputs: List[Dict[str, Any]] = []
             for otype, df in [("call", chain.calls), ("put", chain.puts)]:
                 for record in df.to_dict(orient="records"):
+                    raw_bid = record.get("bid") or 0.0
+                    raw_ask = record.get("ask") or 0.0
+                    last    = float(record.get("lastPrice") or 0.0)
+
+                    # After market close yfinance returns bid=0/ask=0.
+                    # Synthesize a spread around lastPrice so filters don't reject everything.
+                    if (raw_bid <= 0 or raw_ask <= 0) and last > 0:
+                        half = max(0.01, round(last * 0.015, 2))   # ~1.5% half-spread
+                        raw_bid = max(0.01, round(last - half, 2))
+                        raw_ask = round(last + half, 2)
+
+                    raw_iv = record.get("impliedVolatility") or record.get("implied_volatility") or 0.0
+                    # yfinance returns near-zero IV from stale lastPrice after close (<1% is unrealistic).
+                    # Null it out so infer_sigma_for_mc falls back to the regime's HV estimate.
+                    if raw_iv < 0.01:
+                        raw_iv = None
                     outputs.append({
                         "option_type": otype,
                         "strike": record.get("strike"),
-                        "bid": record.get("bid"),
-                        "ask": record.get("ask"),
-                        "last": record.get("lastPrice"),
+                        "bid":    raw_bid,
+                        "ask":    raw_ask,
+                        "last":   last,
                         "volume": record.get("volume"),
                         "open_interest": record.get("openInterest") or record.get("open_interest"),
-                        "greeks": {
-                            "iv": record.get("impliedVolatility") or record.get("implied_volatility")
-                        },
+                        "greeks": {"iv": raw_iv},
                     })
             return outputs
         except Exception:
