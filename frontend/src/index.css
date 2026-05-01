@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100;
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded;
+  }
+}
+
+@layer components {
+  .input-base {
+    @apply bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-sm text-slate-200
+           focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30
+           placeholder-slate-500 w-full;
+  }
+
+  .label-base {
+    @apply text-xs text-slate-400 uppercase tracking-wider mb-1 block;
+  }
+
+  .btn-primary {
+    @apply bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-4 py-2 rounded
+           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded
+           transition-colors duration-150 text-sm border border-slate-700;
+  }
+
+  .card {
+    @apply bg-slate-900 border border-slate-800 rounded-lg;
+  }
+
+  .section-title {
+    @apply text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3;
+  }
+}
